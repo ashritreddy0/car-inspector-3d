@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoLens 3D — Interactive Car Inspector</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <input type="text" id="search-input" placeholder="Search car (e.g. Apex, Volt)..." />
+    <select id="car-select"></select>
+  </div>
+
+  <div class="inspector">
+    <span class="tag" id="car-category">Sports Coupe</span>
+    <h2 id="car-name">Apex GT-R</h2>
+    <p class="subtitle" id="car-tagline">Twin-Turbo Performance Flagship</p>
+
+    <div class="part-box">
+      <h3 id="part-title">Click any part on the 3D car</h3>
+      <p id="part-desc">Click the <strong>Hood</strong> to pop it open and inspect the powertrain, or click the <strong>Door</strong> and <strong>Wheels</strong> for mechanical specs.</p>
+    </div>
+
+    <div id="specs-list"></div>
+  </div>
+
+  <div class="hint">Drag to rotate • Scroll to zoom • Click Hood, Door, or Wheels to inspect</div>
+  <div id="canvas-container"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
