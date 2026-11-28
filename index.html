@@ -3,37 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoLens 3D — Interactive Car Inspector</title>
+  <title>AutoLens 3D — Interactive Vehicle Inspector</title>
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
       }
     }
   </script>
 </head>
 <body>
   <div class="topbar">
-    <input type="text" id="search-input" placeholder="Search car (e.g. Apex, Volt)..." />
+    <input type="text" id="search-input" placeholder="Search vehicle (Apex, Volt, Titan)..." />
     <select id="car-select"></select>
   </div>
 
-  <div class="inspector">
-    <span class="tag" id="car-category">Sports Coupe</span>
-    <h2 id="car-name">Apex GT-R</h2>
-    <p class="subtitle" id="car-tagline">Twin-Turbo Performance Flagship</p>
-
-    <div class="part-box">
-      <h3 id="part-title">Click any part on the 3D car</h3>
-      <p id="part-desc">Click the <strong>Hood</strong> to pop it open and inspect the powertrain, or click the <strong>Door</strong> and <strong>Wheels</strong> for mechanical specs.</p>
-    </div>
-
-    <div id="specs-list"></div>
+  <div class="controls-bar">
+    <button id="btn-hood" class="action-btn">Pop Hood</button>
+    <button id="btn-doors" class="action-btn">Open Doors</button>
+    <button id="btn-xray" class="action-btn">X-Ray Chassis</button>
+    <button id="btn-reset" class="action-btn">Reset View</button>
   </div>
 
-  <div class="hint">Drag to rotate • Scroll to zoom • Click Hood, Door, or Wheels to inspect</div>
+  <aside class="inspector">
+    <div class="header-row">
+      <span class="tag" id="car-category">Twin-Turbo Coupe</span>
+      <span class="status-dot">3D Ready</span>
+    </div>
+    <h2 id="car-name">Apex GT-R</h2>
+    <p class="subtitle" id="car-tagline">3.8L V6 Twin-Turbo • All-Wheel Drive</p>
+
+    <div class="part-box">
+      <h3 id="part-title">Interactive 3D Inspection</h3>
+      <p id="part-desc">Click directly on the <strong>Hood</strong>, <strong>Doors</strong>, <strong>Engine</strong>, <strong>Cabin</strong>, or <strong>Wheels</strong>—or use the buttons at the bottom to open panels.</p>
+    </div>
+
+    <div class="section-label">Technical Specifications</div>
+    <div id="specs-list"></div>
+  </aside>
+
+  <div class="hint">Drag to rotate 360° • Scroll to zoom • Click any part on the car to inspect</div>
   <div id="canvas-container"></div>
 
   <script type="module" src="app.js"></script>
